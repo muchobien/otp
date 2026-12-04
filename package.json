@@ -1,0 +1,39 @@
+{
+  "name": "@muchobien/otp",
+  "version": "0.1.0",
+  "description": "Receive one-time login codes on disposable addresses and read them from the command line. Self-hosted on Cloudflare.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/muchobien/otp.git"
+  },
+  "bin": {
+    "otp": "bin/otp.mjs"
+  },
+  "files": [
+    "bin"
+  ],
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "db:migrate": "wrangler d1 migrations apply otp --local",
+    "db:migrate:remote": "wrangler d1 migrations apply otp --remote --config wrangler.deploy.jsonc",
+    "deploy": "wrangler deploy --config wrangler.deploy.jsonc",
+    "typegen": "wrangler types",
+    "check": "vp check",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "postal-mime": "4.2.1"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.11",
+    "typescript": "7.0.2",
+    "vite-plus": "1.9.0",
+    "wrangler": "4.171.0"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "packageManager": "pnpm@12.25.1"
+}

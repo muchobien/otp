@@ -1,0 +1,9 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "otp",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "d1_databases": [{ "binding": "DB", "database_name": "otp", "migrations_dir": "migrations" }],
+  "vars": { "ADDRESS": "otp+{id}@example.com" },
+  "observability": { "enabled": true },
+}
