@@ -2,6 +2,15 @@
 // @ts-check
 import { parseArgs } from "node:util";
 import { setTimeout as sleep } from "node:timers/promises";
+import { readFile } from "node:fs/promises";
+import { homedir } from "node:os";
+import { join } from "node:path";
+
+const CONFIG_PATH = join(
+  process.env.XDG_CONFIG_HOME || join(homedir(), ".config"),
+  "otp",
+  "config.json",
+);
 
 const USAGE = `Usage:
   otp new [--json]
@@ -16,9 +25,10 @@ Options:
   --since <time>       Ignore emails received before this time (epoch ms or ISO 8601).
   --json               Print the full result as JSON.
 
-Environment:
-  OTP_URL    URL of your otp Worker, for example https://otp.example.workers.dev
-  OTP_TOKEN  The Worker's OTP_TOKEN secret`;
+Configuration:
+  ${CONFIG_PATH}
+    {"url": "https://otp.example.workers.dev", "token": "<the Worker's OTP_TOKEN>"}
+  OTP_URL and OTP_TOKEN override the file.`;
 
 /** @param {string} message @param {number} code @returns {never} */
 function fail(message, code = 1) {
@@ -26,12 +36,22 @@ function fail(message, code = 1) {
   process.exit(code);
 }
 
+/** @type {{ url?: string, token?: string }} */
+let config = {};
+try {
+  config = JSON.parse(await readFile(CONFIG_PATH, "utf8"));
+} catch (error) {
+  if (!(error instanceof Error && "code" in error && error.code === "ENOENT")) {
+    fail(`cannot read ${CONFIG_PATH}: ${error instanceof Error ? error.message : error}`, 2);
+  }
+}
+
 /** @param {string} path @param {RequestInit} [init] */
 async function request(path, init) {
-  const base = process.env.OTP_URL;
-  const token = process.env.OTP_TOKEN;
+  const base = process.env.OTP_URL || config.url;
+  const token = process.env.OTP_TOKEN || config.token;
   if (!base || !token) {
-    fail("set OTP_URL and OTP_TOKEN", 2);
+    fail(`set url and token in ${CONFIG_PATH}, or OTP_URL and OTP_TOKEN`, 2);
   }
   const response = await fetch(new URL(path, base), {
     ...init,

@@ -21,9 +21,17 @@ Install it from GitHub with Node.js 24 or newer:
 
 ```zsh
 npm install --global github:muchobien/otp
-export OTP_URL=https://otp.YOUR_SUBDOMAIN.workers.dev
-export OTP_TOKEN=…   # the Worker's OTP_TOKEN secret
 ```
+
+Then save your Worker's URL and its `OTP_TOKEN` secret in
+`~/.config/otp/config.json` (or `$XDG_CONFIG_HOME/otp/config.json`), readable
+only by you:
+
+```json
+{ "url": "https://otp.YOUR_SUBDOMAIN.workers.dev", "token": "…" }
+```
+
+The `OTP_URL` and `OTP_TOKEN` environment variables override the file.
 
 | Command                     | Prints                                         | Exit code                                        |
 | --------------------------- | ---------------------------------------------- | ------------------------------------------------ |
