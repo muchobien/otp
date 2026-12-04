@@ -101,7 +101,9 @@ Don't use otp for accounts that matter.
 
 ## API
 
-All routes except `/api/health` need `Authorization: Bearer <OTP_TOKEN>`.
+All routes except `/api/health` need `Authorization: Bearer <OTP_TOKEN>`. Every
+response allows any origin (CORS), so browser extensions can call the API; the
+token is still required.
 
 | Route                                                    | Response                                                                     |
 | -------------------------------------------------------- | ---------------------------------------------------------------------------- |
