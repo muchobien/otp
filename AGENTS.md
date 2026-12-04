@@ -8,6 +8,10 @@ The CLI in `bin/otp.mjs` has no dependencies and runs straight from a Git
 install, so keep it plain JavaScript checked by TypeScript. Keep the Worker API,
 the CLI and the README in step.
 
+Pushing a `v*` tag runs the release workflow, which compiles the CLI with
+Bun and attaches binaries to a GitHub release. Bump `version` in package.json
+to match the tag.
+
 Do not commit `.dev.vars`, `wrangler.deploy.jsonc` or tokens. Use Conventional
 Commits.
 

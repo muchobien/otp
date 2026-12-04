@@ -17,7 +17,14 @@ a bearer token. Nothing is sent: otp only receives mail.
 
 ## Use the CLI
 
-Install it from GitHub with Node.js 24 or newer:
+Install a release binary with [mise](https://mise.jdx.dev):
+
+```zsh
+mise use --global github:muchobien/otp
+```
+
+Releases ship standalone binaries for macOS and Linux on arm64 and x64. Or
+install from source with Node.js 24 or newer:
 
 ```zsh
 npm install --global github:muchobien/otp
